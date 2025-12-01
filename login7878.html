@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login</title>
+<link rel="stylesheet" href="style1.css">
+</head>
+<body>
+<main class="container">
+  <h1>Login</h1>
+  <form id="loginForm">
+    <input id="username" placeholder="Username" required />
+    <input id="password" type="password" placeholder="Password" required />
+    <button type="submit">Login</button>
+  </form>
+  <p>Don't have an account? <a href="createaccount.html">Sign Up</a></p>
+  <div id="loginError" class="error hidden"></div>
+  <div id="loginSuccess" class="success hidden"></div>
+</main>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const errorDiv = document.getElementById("loginError");
+    const successDiv = document.getElementById("loginSuccess");
+
+    let users = JSON.parse(localStorage.getItem("users") || "{}");
+
+    if(users[username] && users[username] === password){
+        errorDiv.classList.add("hidden");
+        successDiv.textContent = "Login successful!";
+        successDiv.classList.remove("hidden");
+        localStorage.setItem("currentUser", username);
+        setTimeout(() => { window.location.href = "weather.html"; }, 1000);
+    } else {
+        successDiv.classList.add("hidden");
+        errorDiv.textContent = "Incorrect username or password!";
+        errorDiv.classList.remove("hidden");
+    }
+});
+</script>
+</body>
+</html>
